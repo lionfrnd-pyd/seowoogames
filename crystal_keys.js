@@ -35,7 +35,7 @@ crystals.forEach((t, i) => {
     <path d="M91 52 L119 46 L135 61 L108 68Z M91 52 L108 68 L108 89 L91 75Z M108 68 L135 61 L135 81 L108 89Z" fill="${t.light}" fill-opacity=".7" stroke="white" stroke-opacity=".7"/>
     <path d="M105 52 L112 50 L116 55 L122 53 L128 59 L122 61 L126 66 L119 68 L115 63 L109 65 L104 60 L110 58Z" fill="#ffffffc0"/>
     <path d="M42 51 L77 85 M81 95 L174 67 M41 59 V85" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" opacity=".85"/>
-  </g></svg><span class="crystal-fx" aria-hidden="true"></span></button></div>
+  </g></svg><span class="crystal-bloom" aria-hidden="true"></span><span class="crystal-fx" aria-hidden="true"></span></button></div>
   <div class="caption"><div><h2>${t.name}</h2><p>${t.desc}</p></div><span class="tag">${t.tag}</span></div>`;
   document.querySelector('#crystals').append(card);
 });
@@ -47,15 +47,18 @@ function crystalEffects(button) {
   const layer = button.querySelector('.crystal-fx');
   layer.replaceChildren();
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const ring = document.createElement('span');
-    ring.className = 'light-ring';
-    layer.append(ring);
-    for (let i = 0; i < 8; i++) {
+    for (const name of ['light-ring', 'light-ring outer']) {
+      const ring = document.createElement('span');
+      ring.className = name;
+      layer.append(ring);
+    }
+    for (let i = 0; i < 16; i++) {
       const spark = document.createElement('span');
       spark.className = 'light-spark';
-      const angle = i * Math.PI / 4;
-      spark.style.setProperty('--dx', Math.cos(angle) * 72 + 'px');
-      spark.style.setProperty('--dy', Math.sin(angle) * 72 + 'px');
+      const angle = i * Math.PI / 8;
+      const distance = button.clientWidth * (i % 2 ? .43 : .6);
+      spark.style.setProperty('--dx', Math.cos(angle) * distance + 'px');
+      spark.style.setProperty('--dy', Math.sin(angle) * distance + 'px');
       layer.append(spark);
     }
   }
@@ -63,5 +66,5 @@ function crystalEffects(button) {
     button.classList.remove('lit');
     layer.replaceChildren();
     crystalTimers.delete(button);
-  }, 750));
+  }, 1000));
 }
