@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b50">
+  <title>왁뿌볼 · 톡톡 보물 연구소</title>
+  <link rel="stylesheet" href="wax_ball.css">
+  <script src="wax_ball.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar"><a href="index.html">← 메인으로</a><span class="wordmark">✦ SEOWOO LAB</span><button id="sound" type="button" aria-pressed="true">소리 켜짐</button></header>
+    <section class="heading"><span class="eyebrow">TAP. CRACK. SURPRISE!</span><h1>톡톡! <span>왁뿌볼</span></h1><p>작은 균열 속에 숨은 오늘의 선물</p></section>
+    <section class="wallet" aria-label="나의 보물"><div><span>🪙 모은 코인</span><strong id="coins">0</strong></div><div><span>🎁 모은 선물</span><strong id="gifts">0</strong></div><div><span>✦ 깨뜨린 볼</span><strong id="broken">0</strong></div></section>
+    <section class="chamber" aria-labelledby="ballTitle">
+      <div class="chamber-head"><div><span class="live-dot"></span><span id="ballTitle">MYSTERY WAX BALL</span></div><span id="ballNumber">NO. 001</span></div>
+      <div class="progress-heading"><b id="phase">새로운 발견을 기다려요</b><span id="tapCount">0 / 24 TAP</span></div>
+      <div class="progress" id="progress" role="progressbar" aria-label="볼 깨기 진행률" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"><div id="progressFill"></div></div>
+      <div class="stage" id="stage">
+        <canvas id="scene" width="640" height="540" aria-hidden="true"></canvas>
+        <span class="orbit-label" aria-hidden="true">A LITTLE MAGIC INSIDE</span>
+        <button id="ball" type="button" aria-label="왁뿌볼 두드리기, 24번 두드리면 보상이 나와요"><span class="tap-badge">✦ TAP TO CRACK ✦</span></button>
+        <div class="impact-text" id="impact" aria-hidden="true"></div>
+        <div class="stage-caption"><span class="ball-kind" id="ballKind">01 / PEARL CLOUD</span><span id="power">안에 뭐가 있을까요?</span></div>
+      </div>
+      <p class="instruction">볼을 <strong>톡톡</strong> 눌러 보세요! <span>Space · Enter 키도 가능해요.</span></p>
+    </section>
+    <div class="hint"><span>01 <b>탭해서 균열 만들기</b></span><i>→</i><span>02 <b>껍질을 와르르!</b></span><i>→</i><span>03 <b>랜덤 보물 발견</b></span></div>
+    <section class="treasures" aria-labelledby="treasureTitle"><div class="section-title"><h2 id="treasureTitle">나의 작은 보물함</h2><span id="collectionCount">0 / 6 발견</span></div><div class="gift-grid" id="giftGrid"></div></section>
+    <p class="save-note" id="saveNote" role="status">코인·선물·깨던 볼은 이 브라우저에 자동 저장돼요.</p>
+    <footer>HELLO SEOWOO / EVERY CRACK HAS A SURPRISE</footer>
+  </main>
+  <dialog id="rewardDialog" aria-labelledby="rewardTitle" aria-describedby="rewardDescription">
+    <div class="reward-card"><span class="eyebrow">SURPRISE UNLOCKED</span><div class="reward-icon" id="rewardIcon" aria-hidden="true">🎁</div><h2 id="rewardTitle">보물을 발견했어요!</h2><p id="rewardDescription"></p><span class="reward-note" id="rewardNote"></span><button id="nextBall" type="button" autofocus>다음 왁뿌볼 만나기 <span>→</span></button></div>
+  </dialog>
+</body>
+</html>
